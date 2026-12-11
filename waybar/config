@@ -22,7 +22,7 @@
     "custom/vram-usage",
     "pulseaudio#input",
     "pulseaudio#output",
-    "network",
+    "custom/network",
     "tray"
   ],
 
@@ -168,24 +168,13 @@
     "on-click": "btop"
   },
 
-  "network": {
-    "format-icons": [
-      "󰤯",
-      "󰤟",
-      "󰤢",
-      "󰤥",
-      "󰤨"
-    ],
-    "format": "{icon}",
-    "format-wifi": "{icon}",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "󰤮",
-    "tooltip-format-wifi": "{essid} ({frequency} GHz)\n⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-    "tooltip-format-ethernet": "⇣{bandwidthDownBytes}  ⇡{bandwidthUpBytes}",
-    "tooltip-format-disconnected": "Disconnected",
-    "interval": 3,
-    "spacing": 1,
-    "on-click": "nm-connection-editor"
+  "custom/network": {
+    "exec": "$HOME/.config/mango/scripts/network-status.sh",
+    "interval": 5,
+    "return-type": "json",
+    "format": "{}",
+    "tooltip": true,
+    "on-click": "bash $HOME/.config/mango/scripts/network-click.sh"
   },
 
   "tray": {

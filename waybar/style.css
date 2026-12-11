@@ -104,7 +104,7 @@
 #custom-vram-usage,
 #battery,
 #backlight,
-#network,
+#custom-network,
 #bluetooth,
 #pulseaudio,
 #power-profiles-daemon,
@@ -311,7 +311,7 @@ animation: repeat;
 #memory,
 #custom-gpu-usage,
 #custom-vram-usage,
-#network,
+#custom-network,
 #pulseaudio,
 #power-profiles-daemon,
 #mpris,
@@ -335,6 +335,10 @@ animation: repeat;
 
 tooltip {
   font-size: 13px;
+}
+
+#custom-network.disconnected {
+  color: #bf616a;
 }
 
 #layout {
