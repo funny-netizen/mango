@@ -1,0 +1,17 @@
+# Agent / local instructions (kept local, never pushed)
+AGENTS.md
+
+# Editor and OS cruft
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/
+
+# Backup and temp files
+*.bak
+*.orig
+*.rej
+*.tmp
+*.log
