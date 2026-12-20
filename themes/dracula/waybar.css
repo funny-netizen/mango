@@ -1,0 +1,11 @@
+/* Waybar colors for dracula — derived from kitty/themes/themes-dracula.conf.
+   Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
+@define-color bg #282a36;
+@define-color bg-alpha rgba(40, 42, 54, 0.78);
+@define-color fg #f8f8f2;
+@define-color fg2 #ffffff;
+@define-color border-active #bd93f9;
+@define-color border-inactive #44475a;
+@define-color border-inactive2 #6272a4;
+@define-color active #bd93f9;
+@define-color urgent #ff5555;

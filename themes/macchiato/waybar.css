@@ -1,0 +1,11 @@
+/* Waybar colors for macchiato — derived from kitty/themes/themes-macchiato.conf.
+   Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
+@define-color bg #24273a;
+@define-color bg-alpha rgba(36, 39, 58, 0.78);
+@define-color fg #cad3f5;
+@define-color fg2 #a5adcb;
+@define-color border-active #c6a0f6;
+@define-color border-inactive #6e738d;
+@define-color border-inactive2 #5b6078;
+@define-color active #c6a0f6;
+@define-color urgent #ed8796;

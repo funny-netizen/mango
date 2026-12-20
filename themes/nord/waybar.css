@@ -1,0 +1,11 @@
+/* Nord colors for Waybar — source: themes/nord/waybar.css.
+   Copied to waybar/colors.css by apply-theme.sh; imported by waybar/style.css. */
+@define-color bg #2e3440;
+@define-color bg-alpha rgba(46, 52, 64, 0.78);
+@define-color fg #d8dee9;
+@define-color fg2 #eceff4;
+@define-color border-active #88c0d0;
+@define-color border-inactive #4c566a;
+@define-color border-inactive2 #4c566a;
+@define-color active #88c0d0;
+@define-color urgent #bf616a;

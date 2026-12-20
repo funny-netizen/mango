@@ -1,0 +1,61 @@
+/* Wofi colors for onedark — derived from kitty/themes/themes-onedark.conf.
+   Copied to wofi/style.css by scripts/apply-theme.sh; keep in sync with the kitty palette. */
+
+#window {
+  background-color: #282c34;
+  color: #abb2bf;
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  border: 2px solid #61afef;
+  border-radius: 6px;
+}
+
+#outer-box {
+  margin: 0px;
+  padding: 12px;
+  border: none;
+  background-color: transparent;
+}
+
+#input {
+  margin: 0px 0px 8px 0px;
+  padding: 8px 10px;
+  border: 1px solid #545862;
+  border-radius: 4px;
+  background-color: #31353f;
+  color: #abb2bf;
+}
+
+#scroll,
+#inner-box {
+  margin: 0px;
+  padding: 0px;
+  border: none;
+  background-color: transparent;
+}
+
+#entry {
+  margin: 2px 0px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #abb2bf;
+}
+
+#entry:selected {
+  background-color: #c678dd;
+  color: #282c34;
+}
+
+#entry:selected #text {
+  color: #282c34;
+}
+
+#img {
+  margin-right: 8px;
+}
+
+#text {
+  color: #abb2bf;
+}

@@ -1,11 +1,12 @@
-/* Nord palette from rofi/colors/nord.rasi; JetBrainsMono Nerd Font. */
+/* Wofi colors for tokyo-night — derived from kitty/themes/themes-tokyo-night.conf.
+   Copied to wofi/style.css by scripts/apply-theme.sh; keep in sync with the kitty palette. */
 
 #window {
-  background-color: #2e3440;
-  color: #e5e9f0;
+  background-color: #1a1b26;
+  color: #a9b1d6;
   font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 13px;
-  border: 2px solid #81a1c1;
+  border: 2px solid #7aa2f7;
   border-radius: 6px;
 }
 
@@ -19,19 +20,13 @@
 #input {
   margin: 0px 0px 8px 0px;
   padding: 8px 10px;
-  border: 1px solid #4c566a;
+  border: 1px solid #292e42;
   border-radius: 4px;
-  background-color: #383e4a;
-  color: #e5e9f0;
+  background-color: #292e42;
+  color: #a9b1d6;
 }
 
-#scroll {
-  margin: 0px;
-  padding: 0px;
-  border: none;
-  background-color: transparent;
-}
-
+#scroll,
 #inner-box {
   margin: 0px;
   padding: 0px;
@@ -45,16 +40,16 @@
   border: none;
   border-radius: 4px;
   background-color: transparent;
-  color: #e5e9f0;
+  color: #a9b1d6;
 }
 
 #entry:selected {
-  background-color: #81a1c1;
-  color: #2e3440;
+  background-color: #7aa2f7;
+  color: #1a1b26;
 }
 
 #entry:selected #text {
-  color: #2e3440;
+  color: #1a1b26;
 }
 
 #img {
@@ -62,5 +57,5 @@
 }
 
 #text {
-  color: #e5e9f0;
+  color: #a9b1d6;
 }

@@ -2,10 +2,10 @@
 # Mango autostart: volume/audio, Waybar, Mako, polkit agent, wallpaper.
 
 # --- Volume / audio ---
-# Start the PipeWire stack only when it is not already running.
-for svc in pipewire wireplumber pipewire-pulse; do
-    pgrep -x "$svc" >/dev/null 2>&1 || nohup "$svc" >/dev/null 2>&1 &
-done
+# PipeWire is managed by systemd user services; start them if not already running.
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user start pipewire.socket pipewire-pulse.socket wireplumber 2>/dev/null || true
+fi
 
 # Wait for the default sink, then set a comfortable starting volume.
 for _ in {1..20}; do

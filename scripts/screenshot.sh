@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Screenshot helper for MangoWM.
 # Usage: screenshot.sh [area|full]
-#   area - select a region with slurp, then edit it in swappy
+#   area - select a region with slurp, edit in swappy, save with Ctrl+S.
+#          Escape/q quits swappy WITHOUT saving.
 #   full - capture every output with grim
 
 set -uo pipefail
@@ -27,21 +28,41 @@ case "$mode" in
 
         tmp="$(mktemp --suffix=.png)"
         trap 'rm -f -- "$tmp"' EXIT
-        file="$dir/screenshot-$(timestamp).png"
 
         if ! grim -g "$geometry" "$tmp"; then
             notify "Screenshot failed" "Could not capture area"
             exit 1
         fi
 
-        # swappy writes the edited image to -o when the window is closed.
-        if ! swappy -f "$tmp" -o "$file"; then
+        # Swappy saves to its configured save_dir on Ctrl+S / Save button.
+        # We deliberately do NOT use `-o`, because swappy also writes the
+        # `-o` file when you quit with Escape/q -- which would save even on
+        # cancel. Without `-o`, Escape/q quits without writing anything.
+        # Resolve the same directory for the "saved" notification.
+        swappy_conf="${XDG_CONFIG_HOME:-$HOME/.config}/swappy/config"
+        save_dir="$dir"
+        if [ -f "$swappy_conf" ]; then
+            cfg_dir="$(sed -n 's/^[[:space:]]*save_dir[[:space:]]*=[[:space:]]*//p' "$swappy_conf" | head -n1)"
+            if [ -n "$cfg_dir" ]; then
+                save_dir="${cfg_dir//\$HOME/$HOME}"
+                save_dir="${save_dir/#\~/$HOME}"
+            fi
+        fi
+        mkdir -p "$save_dir"
+        # Record time so we can tell whether the user actually saved a file.
+        start=$(date +%s)
+
+        if ! swappy -f "$tmp"; then
             notify "Screenshot failed" "Could not launch Swappy"
             exit 1
         fi
 
-        if [ -f "$file" ]; then
-            notify "Screenshot saved" "$file"
+        saved_file="$(find "$save_dir" -maxdepth 1 -type f -name '*.png' \
+            -newermt "@$start" -printf '%T@ %p\n' 2>/dev/null \
+            | sort -nr | head -n1 | cut -d' ' -f2-)"
+
+        if [ -n "$saved_file" ]; then
+            notify "Screenshot saved" "$saved_file"
         else
             notify "Screenshot cancelled" "No file was saved"
         fi

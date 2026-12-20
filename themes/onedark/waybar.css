@@ -1,0 +1,11 @@
+/* Waybar colors for onedark — derived from kitty/themes/themes-onedark.conf.
+   Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
+@define-color bg #282c34;
+@define-color bg-alpha rgba(40, 44, 52, 0.78);
+@define-color fg #abb2bf;
+@define-color fg2 #c8ccd4;
+@define-color border-active #c678dd;
+@define-color border-inactive #545862;
+@define-color border-inactive2 #545862;
+@define-color active #c678dd;
+@define-color urgent #e06c75;

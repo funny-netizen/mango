@@ -1,0 +1,11 @@
+/* Waybar colors for frappe — derived from kitty/themes/themes-frappe.conf.
+   Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
+@define-color bg #303446;
+@define-color bg-alpha rgba(48, 52, 70, 0.78);
+@define-color fg #c6d0f5;
+@define-color fg2 #a5adce;
+@define-color border-active #ca9ee6;
+@define-color border-inactive #737994;
+@define-color border-inactive2 #626880;
+@define-color active #ca9ee6;
+@define-color urgent #e78284;

@@ -3,12 +3,12 @@
   "exclusive": true,
   "reload_style_on_change": true,
   "position": "top",
-  "height": 40,
-  "spacing": 6,
+  "height": 48,
+  "spacing": 8,
 
   "modules-left": [
     "mango/workspaces",
-    "mango/layout",
+    "image#layout",
     "idle_inhibitor",
     "mpris"
   ],
@@ -16,10 +16,10 @@
     "clock"
   ],
   "modules-right": [
-    "cpu",
-    "memory",
-    "custom/gpu-usage",
-    "custom/vram-usage",
+    "group/cpu-usage",
+    "group/mem-usage",
+    "group/gpu-usage",
+    "group/vram-usage",
     "pulseaudio#input",
     "pulseaudio#output",
     "custom/network",
@@ -44,22 +44,11 @@
     "overview-label": "OVERVIEW"
   },
 
-  "mango/layout": {
-    "format": "{symbol}",
-    "format-T": "󰯌",
-    "format-S": "󰕬",
-    "format-G": "󰕰",
-    "format-M": "󰊓",
-    "format-K": "󰘸",
-    "format-CT": "󰝹",
-    "format-RT": "󱂫",
-    "format-VS": "󰕵",
-    "format-VT": "󰯋",
-    "format-VG": "󰕭",
-    "format-VK": "󰌨",
-    "format-DW": "󰡃",
-    "format-F": "󰇼",
-    "format-VF": "󱒇",
+  "image#layout": {
+    "exec": "$HOME/.config/mango/scripts/layout-image.sh",
+    "interval": 1,
+    "size": 20,
+    "tooltip": true,
     "on-click": "mmsg dispatch switch_layout"
   },
 
@@ -93,19 +82,18 @@
   },
 
   "clock": {
-    "format": "{:%H:%M}",
-    "format-alt": "{:%H:%M %d/%m/%Y}",
+    "format": "{:%a %H:%M}",
+    "format-alt": "{:%a %d/%m/%Y %H:%M}",
     "tooltip-format": "<span>{calendar}</span>",
     "calendar": {
       "mode": "month",
       "mode-mon-col": 3,
       "format": {
-        "month": "<span color='#ffead3'><b>{}</b></span>",
+        "months": "<span color='#ffead3'><b>{:>20}</b></span>",
         "weekdays": "<span color='#ffcc66'><b>{}</b></span>",
         "today": "<span color='#ff6699'><b>{}</b></span>"
       }
-    },
-    "on-click-right": "mode"
+    }
   },
 
   "pulseaudio#input": {
@@ -140,30 +128,75 @@
     "on-click": "pamixer -t"
   },
 
+  "image#mem-icon": {
+    "path": "~/.config/mango/waybar/icon/mem.png",
+    "size": 18,
+    "tooltip": false
+  },
+
+  "group/mem-usage": {
+    "orientation": "horizontal",
+    "modules": ["image#mem-icon", "memory"]
+  },
+
   "memory": {
     "interval": 2,
-    "format": "MEM {used:0.1f}G",
+    "format": "{percentage}%",
+    "tooltip-format": "{used:0.1f}G/{total:0.1f}G",
     "on-click": "btop"
+  },
+
+  "image#cpu-icon": {
+    "path": "~/.config/mango/waybar/icon/cpu.png",
+    "size": 18,
+    "tooltip": false
+  },
+
+  "group/cpu-usage": {
+    "orientation": "horizontal",
+    "modules": ["image#cpu-icon", "cpu"]
   },
 
   "cpu": {
     "interval": 10,
-    "format": "CPU {usage}%",
+    "format": "{usage}%",
     "on-click": "btop"
   },
 
+  "image#gpu-icon": {
+    "path": "~/.config/mango/waybar/icon/gpu.png",
+    "size": 18,
+    "tooltip": false
+  },
+
+  "group/gpu-usage": {
+    "orientation": "horizontal",
+    "modules": ["image#gpu-icon", "custom/gpu-usage"]
+  },
+
   "custom/gpu-usage": {
-    "exec": "$HOME/.config/sway/scripts/gpu-usage.sh",
+    "exec": "$HOME/.config/mango/scripts/gpu-usage.sh",
     "interval": 2,
-    "format": "GPU {}%",
+    "format": "{}%",
     "tooltip-format": "NVIDIA GPU utilization",
     "on-click": "btop"
   },
 
+  "image#vram-icon": {
+    "path": "~/.config/mango/waybar/icon/vram.png",
+    "size": 18,
+    "tooltip": false
+  },
+
+  "group/vram-usage": {
+    "orientation": "horizontal",
+    "modules": ["image#vram-icon", "custom/vram-usage"]
+  },
+
   "custom/vram-usage": {
-    "exec": "$HOME/.config/sway/scripts/vram-usage.sh",
+    "exec": "$HOME/.config/mango/scripts/vram-usage.sh",
     "interval": 2,
-    "format": "VRAM {}%",
+    "format": "{}%",
     "tooltip-format": "NVIDIA VRAM usage percentage",
     "on-click": "btop"
   },
@@ -178,7 +211,7 @@
   },
 
   "tray": {
-    "icon-size": 18,
+    "icon-size": 20,
     "spacing": 8,
     "cursor": true,
     "show-passive-items": true,

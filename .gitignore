@@ -11,6 +11,7 @@ AGENTS.md
 
 # Backup and temp files
 *.bak
+**/.bak/
 *.orig
 *.rej
 *.tmp
