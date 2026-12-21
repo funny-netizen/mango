@@ -126,7 +126,7 @@
         " "
       ]
     },
-    "tooltip-format": "{icon} {volume}%",
+    "tooltip-format": "{volume}%",
     "max-volume": 100,
     "scroll-step": 5,
     "smooth-scrolling-threshold": 1,

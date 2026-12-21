@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Print a Nerd Font icon for Mango's current layout as Waybar custom-module JSON.
+# layout-icon.sh - print Mango's current layout as a Waybar custom-module JSON icon.
 set -uo pipefail
 
 monitors="$(mmsg get all-monitors 2>/dev/null || true)"

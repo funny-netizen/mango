@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Super+Shift+t — pick a theme with Wofi, then apply it.
+# theme-switcher.sh - pick a theme in Wofi and apply it (Super+Shift+t).
 set -euo pipefail
 
 mango_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"

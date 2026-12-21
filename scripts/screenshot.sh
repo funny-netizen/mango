@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Screenshot helper for MangoWM.
+# screenshot.sh - capture a region or the full screen (grim + Swappy).
 # Usage: screenshot.sh [area|full]
 #   area - select a region with slurp, edit in swappy, save with Ctrl+S.
 #          Escape/q quits swappy WITHOUT saving.
 #   full - capture every output with grim
 
 set -uo pipefail
+
+mango_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 mode="${1:-area}"
 dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
@@ -40,7 +42,7 @@ case "$mode" in
         # cancel. Without `-o`, Escape/q quits without writing anything.
         # Swappy has no --config flag: it reads $XDG_CONFIG_HOME/swappy/config,
         # so point that at this repo to keep the config local (mango/swappy/config).
-        swappy_xdg="$HOME/.config/mango"
+        swappy_xdg="$mango_dir"
         swappy_conf="$swappy_xdg/swappy/config"
         save_dir="$dir"
         if [ -f "$swappy_conf" ]; then

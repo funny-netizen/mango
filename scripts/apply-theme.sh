@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# =============================================================================
-# apply-theme.sh — generate component configs from themes/<name>/.
+# apply-theme.sh - generate component configs from themes/<name>/.
 # Usage: bash scripts/apply-theme.sh [name]   (default: nord)
 #
 # No symlinks: fixed target paths are overwritten from the theme source, so a
@@ -8,12 +7,11 @@
 #
 # Set APPLY_THEME_NO_RELOAD=1 to write the files without reloading the session
 # (useful for testing or when running outside a Mango session).
-# =============================================================================
 set -euo pipefail
 
-BASE="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+mango_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 THEME="${1:-nord}"
-SRC="$BASE/themes/$THEME"
+SRC="$mango_dir/themes/$THEME"
 
 # Reject path tricks; theme names are plain directory names.
 if [[ ! "$THEME" =~ ^[A-Za-z0-9._-]+$ || "$THEME" == *..* ]]; then
@@ -34,15 +32,15 @@ for f in mango.conf waybar.css mako.conf wofi.css; do
 done
 
 # --- Generate fixed-path targets (no symlinks) ---
-install -m 0644 "$SRC/mango.conf"  "$BASE/theme.conf"
-install -m 0644 "$SRC/waybar.css"  "$BASE/waybar/colors.css"
-install -m 0644 "$SRC/mako.conf"   "$BASE/mako/config"
-install -m 0644 "$SRC/wofi.css"    "$BASE/wofi/style.css"
+install -m 0644 "$SRC/mango.conf"  "$mango_dir/theme.conf"
+install -m 0644 "$SRC/waybar.css"  "$mango_dir/waybar/colors.css"
+install -m 0644 "$SRC/mako.conf"   "$mango_dir/mako/config"
+install -m 0644 "$SRC/wofi.css"    "$mango_dir/wofi/style.css"
 
 # Kitty keeps its palettes in kitty/themes/; only switch the include line.
 KITTY_THEME="themes/themes-$THEME.conf"
-KITTY_CONF="$BASE/kitty/kitty.conf"
-if [[ -f "$BASE/kitty/$KITTY_THEME" && -f "$KITTY_CONF" ]]; then
+KITTY_CONF="$mango_dir/kitty/kitty.conf"
+if [[ -f "$mango_dir/kitty/$KITTY_THEME" && -f "$KITTY_CONF" ]]; then
     if grep -qE '^[[:space:]]*include[[:space:]]+(themes/themes-[^[:space:]]+\.conf|theme\.conf)' "$KITTY_CONF"; then
         sed -i -E "s#^[[:space:]]*include[[:space:]]+(themes/themes-[^[:space:]]+\.conf|theme\.conf)[[:space:]]*\$#include $KITTY_THEME#" "$KITTY_CONF"
     else
@@ -54,7 +52,7 @@ else
 fi
 
 # Record the active theme for tooling/humans.
-printf 'THEME=%s\n' "$THEME" >"$BASE/themes/current.env"
+printf 'THEME=%s\n' "$THEME" >"$mango_dir/themes/current.env"
 
 if [[ "${APPLY_THEME_NO_RELOAD:-0}" == "1" ]]; then
     echo "applied theme: $THEME (reload skipped)"
@@ -63,8 +61,8 @@ fi
 
 # --- Live reload on every theme change ---
 # reload.sh handles MangoWM config + Waybar restart.
-if [[ -f "$BASE/scripts/reload.sh" ]]; then
-    bash "$BASE/scripts/reload.sh" || echo "warning: reload.sh failed" >&2
+if [[ -f "$mango_dir/scripts/reload.sh" ]]; then
+    bash "$mango_dir/scripts/reload.sh" || echo "warning: reload.sh failed" >&2
 else
     command -v mmsg >/dev/null 2>&1 && mmsg dispatch reload_config >/dev/null 2>&1 || true
 fi

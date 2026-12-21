@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Super+l — pick a Mango layout with Wofi, then apply it to the focused monitor.
+# layout-switcher.sh - pick a Mango layout in Wofi and apply it (Super+l).
 set -euo pipefail
 
 mango_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"

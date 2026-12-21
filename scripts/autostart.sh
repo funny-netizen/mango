@@ -1,5 +1,9 @@
 #!/usr/bin/env bash
-# Mango autostart: volume/audio, Waybar, Mako, polkit agent, wallpaper.
+# autostart.sh - start audio, Waybar, Mako, polkit agent and wallpaper.
+
+set -uo pipefail
+
+mango_dir="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 
 # --- Volume / audio ---
 # PipeWire is managed by systemd user services; start them if not already running.
@@ -19,12 +23,12 @@ pactl set-sink-volume @DEFAULT_SINK@ 50% 2>/dev/null || true
 # Replace any plain/default bar with the Mango-configured one.
 pkill -x waybar 2>/dev/null || true
 sleep 0.3
-nohup waybar -c "$HOME/.config/mango/waybar/config" \
-    -s "$HOME/.config/mango/waybar/style.css" >/dev/null 2>&1 &
+nohup waybar -c "$mango_dir/waybar/config" \
+    -s "$mango_dir/waybar/style.css" >/dev/null 2>&1 &
 
 # --- Mako ---
 pgrep -x mako >/dev/null 2>&1 || \
-    nohup mako -c "$HOME/.config/mango/mako/config" >/dev/null 2>&1 &
+    nohup mako -c "$mango_dir/mako/config" >/dev/null 2>&1 &
 
 # --- Polkit agent ---
 # polkit-gnome is not installed here; use the available MATE agent.

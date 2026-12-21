@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Show the MangoWM keybindings list in Wofi (dmenu mode).
+# keys.sh - show the MangoWM keybinding list in Wofi (dmenu mode).
 # Bound to SUPER+/.
 set -uo pipefail
 
-mango_dir="${MANGO_DIR:-$HOME/.config/mango}"
+mango_dir="${MANGO_DIR:-$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)}"
 bindings_file="$mango_dir/bindings.conf"
 wofi_conf="$mango_dir/wofi/config"
 wofi_style="$mango_dir/wofi/style.css"
@@ -130,7 +130,7 @@ pretty_key() {
   esac
 }
 
-truncate() {
+ellipsize() {
   local text="$1" max="$2"
   ((${#text} <= max)) && { printf '%s' "$text"; return; }
   printf '%s…' "${text:0:max-1}"
@@ -184,7 +184,7 @@ render() {
     [[ "$action" == spawn ]] && action=""
     action="$(describe "$action")"
 
-    printf '%-24s\t%s\n' "$key" "$(truncate "$action" 38)"
+    printf '%-24s\t%s\n' "$key" "$(ellipsize "$action" 38)"
   done < "$bindings_file"
 }
 

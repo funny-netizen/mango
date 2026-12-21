@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # gpu-usage.sh - NVIDIA GPU utilization percentage for Waybar.
 
+set -uo pipefail
+
 if ! command -v nvidia-smi >/dev/null 2>&1; then
     echo 0
     exit 0

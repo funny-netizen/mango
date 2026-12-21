@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Volume control with notification (progress-bar style) for MangoWM.
-# Notifications are handled by Mako.
-# Usage: volume.sh [up|down|mute|toggle|get]
+# volume.sh - volume control with a Mako notification (up|down|mute|toggle|get).
 
 set -uo pipefail
 
