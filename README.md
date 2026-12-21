@@ -11,7 +11,9 @@ layout resets.
 [![Scripts: bash](https://img.shields.io/badge/scripts-bash-4eaa25?style=flat-square&logo=gnubash&logoColor=white)](#scripts)
 
 The checkout lives at `~/dotfiles/mangowm/.config/mango` and is symlinked to
-`~/.config/mango`; scripts use that literal path, so keep the directory intact.
+`~/.config/mango`. Keybindings and Waybar refer to the `~/.config/mango` path,
+while the scripts resolve the repository from their own location
+(`BASH_SOURCE`), so they also work from a plain clone.
 
 ## Features
 
@@ -214,6 +216,9 @@ calculator, pavucontrol, `nm-connection-editor`, Qt tools, Lxtask, Arandr,
 Lxappearance, nwg-look, GParted, Timeshift, KeePassXC, Simple Scan, Xfburn,
 `alsamixer`, and the printer tool. Thunar without ` - Thunar` is also floated.
 
+Helper terminals opened from the bar (htop, nvtop, network info) use the
+`mango-float` app ID and float at 1280×720 (16:9) on the active tag.
+
 ### Screenshots
 
 | Key | Flow |
@@ -267,6 +272,9 @@ Common interactions:
 | GPU / VRAM | `nvtop` (Kitty) | — |
 | Network | Open network details/editor | — |
 | Tray | Normal tray behavior | — |
+
+The PNG icons in the CPU/RAM/GPU/VRAM groups are clickable too and run the
+same commands as their text modules.
 
 The network module prints an icon plus a tooltip with the backend, interface,
 IPv4 address, and gateway. `scripts/network-status.sh` checks
@@ -396,7 +404,7 @@ mangowm/
     │   └── nord/            palette.env + per-component color files
     ├── rules.conf           Tag assignments and floating rules
     ├── bindings.conf        Keys, mouse buttons, axis and gestures
-    ├── scripts/             Autostart, reload, theme, volume, screenshot, network
+    ├── scripts/             Autostart, reload, theme, layout, keys, volume, screenshot, network
     ├── kitty/               Kitty config and themes/themes-<name>.conf palettes
     ├── waybar/              Waybar config, style.css, and generated colors.css
     ├── wofi/                Wofi config and generated stylesheet
@@ -411,7 +419,10 @@ mangowm/
 | `scripts/reload.sh` | Reloads Mango and restarts Waybar. |
 | `scripts/apply-theme.sh` | Generates component configs from `themes/<name>/` and reloads the session. |
 | `scripts/theme-switcher.sh` | Wofi theme picker bound to `Super+Shift+T`. |
+| `scripts/layout-switcher.sh` | Wofi layout picker bound to `Super+L`. |
+| `scripts/layout-icon.sh` | Prints the current layout symbol as a Waybar icon. |
 | `scripts/reset-layout.sh` | Resolves the active tag's `tag_rule` layout and applies it. |
+| `scripts/keys.sh` | Shows the keybinding list in Wofi (`Super+/`). |
 | `scripts/screenshot.sh` | `area` (slurp + grim + swappy) or `full` (grim). |
 | `scripts/network-status.sh` | Emits Waybar JSON for the active backend and link. |
 | `scripts/network-click.sh` | Opens NM editor or a dhcpcd info window. |
