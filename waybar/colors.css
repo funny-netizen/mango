@@ -1,11 +1,11 @@
-/* Waybar colors for tokyo-night — derived from kitty/themes/themes-tokyo-night.conf.
+/* Waybar colors for catppuccin-mocha — derived from kitty/themes/themes-catppuccin-mocha.conf.
    Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
-@define-color bg #1a1b26;
-@define-color bg-alpha rgba(26, 27, 38, 0.78);
-@define-color fg #a9b1d6;
-@define-color fg2 #c0caf5;
-@define-color border-active #7aa2f7;
-@define-color border-inactive #292e42;
-@define-color border-inactive2 #414868;
-@define-color active #7aa2f7;
-@define-color urgent #f7768e;
+@define-color bg #1e1e2e;
+@define-color bg-alpha rgba(30, 30, 46, 0.78);
+@define-color fg #cdd6f4;
+@define-color fg2 #a6adc8;
+@define-color border-active #cba6f7;
+@define-color border-inactive #585b70;
+@define-color border-inactive2 #585b70;
+@define-color active #cba6f7;
+@define-color urgent #f38ba8;

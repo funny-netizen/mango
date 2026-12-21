@@ -1,9 +1,9 @@
 # Mako — minimalist, borderless, pinned to the active window's top-right corner.
-# Theme colors: tokyo-night (source: themes/tokyo-night/mako.conf).
+# Theme colors: catppuccin-mocha (source: themes/catppuccin-mocha/mako.conf).
 # Copied to mako/config by scripts/apply-theme.sh; edit this file, not mako/config.
 font=JetBrainsMono Nerd Font 12
-background-color=#1a1b26E6
-text-color=#c0caf5
+background-color=#1e1e2eE6
+text-color=#a6adc8
 border-size=0
 border-radius=6
 padding=8,10
