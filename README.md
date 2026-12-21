@@ -51,10 +51,11 @@ sudo pacman -S --needed \
 Optional packages for click actions:
 
 ```bash
-sudo pacman -S --needed btop pavucontrol-qt
+sudo pacman -S --needed htop nvtop pavucontrol-qt
 ```
 
-`btop` is used by the CPU, memory, GPU, and VRAM modules. `pavucontrol-qt` is
+`htop` is used by the CPU and memory modules, `nvtop` by the GPU and VRAM
+modules (both open in Kitty). `pavucontrol-qt` is
 used by the right-click actions on the two audio modules. The GPU modules use
 `nvidia-smi` from `nvidia-utils`; the helper scripts live in `scripts/`.
 
@@ -262,8 +263,8 @@ Common interactions:
 | Clock | — | Right: calendar mode |
 | Audio input | Mute source | Right: `pavucontrol-qt -t 4` |
 | Audio output | Mute sink | Right: `pavucontrol-qt -t 3`; scroll: 5% |
-| CPU / memory | `btop` | — |
-| GPU / VRAM | `btop` | — |
+| CPU / memory | `htop` (Kitty) | — |
+| GPU / VRAM | `nvtop` (Kitty) | — |
 | Network | Open network details/editor | — |
 | Tray | Normal tray behavior | — |
 

@@ -137,7 +137,8 @@
   "image#mem-icon": {
     "path": "~/.config/mango/waybar/icon/mem.png",
     "size": 18,
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T htop -e htop"
   },
 
   "group/mem-usage": {
@@ -149,13 +150,14 @@
     "interval": 2,
     "format": "{percentage}%",
     "tooltip-format": "{used:0.1f}G/{total:0.1f}G",
-    "on-click": "btop"
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T htop -e htop"
   },
 
   "image#cpu-icon": {
     "path": "~/.config/mango/waybar/icon/cpu.png",
     "size": 18,
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T htop -e htop"
   },
 
   "group/cpu-usage": {
@@ -166,13 +168,14 @@
   "cpu": {
     "interval": 10,
     "format": "{usage}%",
-    "on-click": "btop"
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T htop -e htop"
   },
 
   "image#gpu-icon": {
     "path": "~/.config/mango/waybar/icon/gpu.png",
     "size": 18,
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T nvtop -e nvtop"
   },
 
   "group/gpu-usage": {
@@ -185,13 +188,14 @@
     "interval": 2,
     "format": "{}%",
     "tooltip-format": "NVIDIA GPU utilization",
-    "on-click": "btop"
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T nvtop -e nvtop"
   },
 
   "image#vram-icon": {
     "path": "~/.config/mango/waybar/icon/vram.png",
     "size": 18,
-    "tooltip": false
+    "tooltip": false,
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T nvtop -e nvtop"
   },
 
   "group/vram-usage": {
@@ -204,7 +208,7 @@
     "interval": 2,
     "format": "{}%",
     "tooltip-format": "NVIDIA VRAM usage percentage",
-    "on-click": "btop"
+    "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T nvtop -e nvtop"
   },
 
   "custom/network": {

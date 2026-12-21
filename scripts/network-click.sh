@@ -22,7 +22,7 @@ detect_backend() {
 # Read-only network summary for backends without a GUI.
 show_info() {
     local backend="$1"
-    exec kitty -c "$kitty_conf" --hold -e bash -c '
+    exec kitty -c "$kitty_conf" --class mango-float -T "Network info" --hold -e bash -c '
         echo "Backend: $1"
         echo
         ip -br addr
@@ -41,7 +41,7 @@ if [ "$backend" = "NetworkManager" ]; then
         exec nm-connection-editor
     fi
     # No GUI installed: fall back to the nmcli summary.
-    exec kitty -c "$kitty_conf" --hold -e bash -c '
+    exec kitty -c "$kitty_conf" --class mango-float -T "Network info" --hold -e bash -c '
         nmcli device status
         echo
         nmcli connection show --active
