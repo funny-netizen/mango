@@ -54,6 +54,11 @@ fi
 # Record the active theme for tooling/humans.
 printf 'THEME=%s\n' "$THEME" >"$mango_dir/themes/current.env"
 
+# Waybar tooltip markup colors live in waybar/config; recolor them per theme.
+if [[ -x "$mango_dir/scripts/apply-tooltip-colors.sh" ]]; then
+    bash "$mango_dir/scripts/apply-tooltip-colors.sh" || echo "warning: tooltip colors not applied" >&2
+fi
+
 if [[ "${APPLY_THEME_NO_RELOAD:-0}" == "1" ]]; then
     echo "applied theme: $THEME (reload skipped)"
     exit 0

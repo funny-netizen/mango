@@ -383,6 +383,15 @@ To add a theme, create `themes/<name>/` (copy an existing folder), add
 `kitty/themes/themes-<name>.conf`, edit the values, then run the command above.
 The active theme is recorded in `themes/current.env`. Set
 `APPLY_THEME_NO_RELOAD=1` to generate the files without reloading the session.
+
+Waybar tooltip colors (calendar, CPU, memory, audio) live in `waybar/config`
+strings, which CSS cannot reach. Each colored span carries an invisible
+`<!--TT_*-->` marker, and `scripts/apply-theme.sh` runs
+`scripts/apply-tooltip-colors.sh` to recolor those spans from the active
+theme's `palette.env` (`PURPLE`/`CYAN`/`FG2`/`BLUE`/`BG`, with `ACCENT`/`FG`
+fallbacks). Without markers the colors stay as written, so the config remains
+valid between theme changes; re-run the script (or any theme switch) to
+resync.
 Every switch triggers a reload: Mango config + Waybar restart (via
 `scripts/reload.sh`), `makoctl reload`, and `kitty @ --to unix:@kitty
 load-config` (Kitty's configured abstract socket, with a filesystem-socket
@@ -391,7 +400,9 @@ fallback).
 Kitty still reads its palettes from `kitty/themes/themes-<name>.conf` — that
 directory is the source of truth for Kitty colors, not `themes/<name>/`. The
 other components are sourced from `themes/<name>/`; when you change a palette,
-update both files (the theme `palette.env` is reference only).
+update both files. `palette.env` is not used for component generation itself,
+but `scripts/apply-tooltip-colors.sh` reads it for the Waybar tooltip colors,
+so keep it in sync too.
 
 ## Repository layout
 
@@ -426,6 +437,7 @@ mangowm/
 | `scripts/autostart.sh` | Starts PipeWire, Waybar, Mako, polkit, and the wallpaper. |
 | `scripts/reload.sh` | Reloads Mango and restarts Waybar. |
 | `scripts/apply-theme.sh` | Generates component configs from `themes/<name>/` and reloads the session. |
+| `scripts/apply-tooltip-colors.sh` | Recolors Waybar tooltip markup from the active theme's `palette.env`. |
 | `scripts/theme-switcher.sh` | Wofi theme picker bound to `Super+Shift+T`. |
 | `scripts/layout-switcher.sh` | Wofi layout picker bound to `Super+L`. |
 | `scripts/layout-icon.sh` | Prints the current layout symbol as a Waybar icon. |

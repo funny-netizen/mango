@@ -95,10 +95,10 @@
       "mode": "month",
       "mode-mon-col": 3,
       "format": {
-        "months": "<span color='#bb9af7'><b>{:^20}</b></span>",
-        "weekdays": "<span color='#7dcfff'><b>{}</b></span>",
-        "days": "<span color='#c0caf5'>{}</span>",
-        "today": "<span color='#1a1b26' background='#7aa2f7'><b>{}</b></span>"
+        "months": "<span color='#cba6f7'><b>{:^20}</b></span><!--TT_TITLE-->",
+        "weekdays": "<span color='#94e2d5'><b>{}</b></span><!--TT_LABEL-->",
+        "days": "<span color='#a6adc8'>{}</span><!--TT_FG-->",
+        "today": "<span color='#1e1e2e' background='#89b4fa'><b>{}</b></span><!--TT_TODAY-->"
       }
     }
   },
@@ -107,7 +107,7 @@
     "format": "{format_source}",
     "format-source": "󰍬 {volume}%",
     "format-source-muted": "muted",
-    "tooltip-format": "<span color='#7dcfff'>Input</span>\n{source_desc}\n{source_volume}%",
+    "tooltip-format": "<span color='#94e2d5'>Input</span><!--TT_LABEL-->\n{source_desc}\n{source_volume}%",
     "target": "source",
     "scroll-step": 5,
     "smooth-scrolling-threshold": 1,
@@ -127,7 +127,7 @@
         " "
       ]
     },
-    "tooltip-format": "<span color='#7dcfff'>Output</span>\n{desc}\n{volume}%",
+    "tooltip-format": "<span color='#94e2d5'>Output</span><!--TT_LABEL-->\n{desc}\n{volume}%",
     "max-volume": 100,
     "scroll-step": 5,
     "smooth-scrolling-threshold": 1,
@@ -150,7 +150,7 @@
   "memory": {
     "interval": 2,
     "format": "{percentage}%",
-    "tooltip-format": "<span color='#7dcfff'>Memory</span>\nUsed   {used:0.1f} / {total:0.1f} GiB\nAvail  {avail:0.1f} GiB\nSwap   {swapUsed:0.1f} / {swapTotal:0.1f} GiB ({swapPercentage}%)",
+    "tooltip-format": "<span color='#94e2d5'>Memory</span><!--TT_LABEL-->\nUsed   {used:0.1f} / {total:0.1f} GiB\nAvail  {avail:0.1f} GiB\nSwap   {swapUsed:0.1f} / {swapTotal:0.1f} GiB ({swapPercentage}%)",
     "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T htop -e htop"
   },
 
@@ -169,7 +169,7 @@
   "cpu": {
     "interval": 10,
     "format": "{usage}%",
-    "tooltip-format": "<tt><span color='#7dcfff'>ID  Load     ID  Load</span>\n 0  {usage0:>3}%      8  {usage8:>3}%\n 1  {usage1:>3}%      9  {usage9:>3}%\n 2  {usage2:>3}%     10  {usage10:>3}%\n 3  {usage3:>3}%     11  {usage11:>3}%\n 4  {usage4:>3}%     12  {usage12:>3}%\n 5  {usage5:>3}%     13  {usage13:>3}%\n 6  {usage6:>3}%     14  {usage14:>3}%\n 7  {usage7:>3}%     15  {usage15:>3}%</tt>",
+    "tooltip-format": "<tt><span color='#94e2d5'>ID  Load     ID  Load</span><!--TT_LABEL-->\n 0  {usage0:>3}%      8  {usage8:>3}%\n 1  {usage1:>3}%      9  {usage9:>3}%\n 2  {usage2:>3}%     10  {usage10:>3}%\n 3  {usage3:>3}%     11  {usage11:>3}%\n 4  {usage4:>3}%     12  {usage12:>3}%\n 5  {usage5:>3}%     13  {usage13:>3}%\n 6  {usage6:>3}%     14  {usage14:>3}%\n 7  {usage7:>3}%     15  {usage15:>3}%</tt>",
     "on-click": "kitty -c $HOME/.config/mango/kitty/kitty.conf --class mango-float -T htop -e htop"
   },
 
