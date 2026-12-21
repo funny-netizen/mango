@@ -38,8 +38,10 @@ case "$mode" in
         # We deliberately do NOT use `-o`, because swappy also writes the
         # `-o` file when you quit with Escape/q -- which would save even on
         # cancel. Without `-o`, Escape/q quits without writing anything.
-        # Resolve the same directory for the "saved" notification.
-        swappy_conf="${XDG_CONFIG_HOME:-$HOME/.config}/swappy/config"
+        # Swappy has no --config flag: it reads $XDG_CONFIG_HOME/swappy/config,
+        # so point that at this repo to keep the config local (mango/swappy/config).
+        swappy_xdg="$HOME/.config/mango"
+        swappy_conf="$swappy_xdg/swappy/config"
         save_dir="$dir"
         if [ -f "$swappy_conf" ]; then
             cfg_dir="$(sed -n 's/^[[:space:]]*save_dir[[:space:]]*=[[:space:]]*//p' "$swappy_conf" | head -n1)"
@@ -52,7 +54,7 @@ case "$mode" in
         # Record time so we can tell whether the user actually saved a file.
         start=$(date +%s)
 
-        if ! swappy -f "$tmp"; then
+        if ! XDG_CONFIG_HOME="$swappy_xdg" swappy -f "$tmp"; then
             notify "Screenshot failed" "Could not launch Swappy"
             exit 1
         fi

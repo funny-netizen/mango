@@ -1,12 +1,12 @@
-/* Wofi colors for frappe — derived from kitty/themes/themes-frappe.conf.
+/* Wofi colors for catppuccin-mocha — derived from kitty/themes/themes-catppuccin-mocha.conf.
    Copied to wofi/style.css by scripts/apply-theme.sh; keep in sync with the kitty palette. */
 
 #window {
-  background-color: #303446;
-  color: #c6d0f5;
+  background-color: #1e1e2e;
+  color: #cdd6f4;
   font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 13px;
-  border: 2px solid #8caaee;
+  border: 2px solid #89b4fa;
   border-radius: 6px;
 }
 
@@ -20,10 +20,10 @@
 #input {
   margin: 0px 0px 8px 0px;
   padding: 8px 10px;
-  border: 1px solid #737994;
+  border: 1px solid #585b70;
   border-radius: 4px;
-  background-color: #414559;
-  color: #c6d0f5;
+  background-color: #313244;
+  color: #cdd6f4;
 }
 
 #scroll,
@@ -40,16 +40,16 @@
   border: none;
   border-radius: 4px;
   background-color: transparent;
-  color: #c6d0f5;
+  color: #cdd6f4;
 }
 
 #entry:selected {
-  background-color: #ca9ee6;
-  color: #303446;
+  background-color: #cba6f7;
+  color: #1e1e2e;
 }
 
 #entry:selected #text {
-  color: #303446;
+  color: #1e1e2e;
 }
 
 #img {
@@ -57,5 +57,5 @@
 }
 
 #text {
-  color: #c6d0f5;
+  color: #cdd6f4;
 }

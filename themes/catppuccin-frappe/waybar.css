@@ -1,4 +1,4 @@
-/* Waybar colors for frappe — derived from kitty/themes/themes-frappe.conf.
+/* Waybar colors for catppuccin-frappe — derived from kitty/themes/themes-catppuccin-frappe.conf.
    Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
 @define-color bg #303446;
 @define-color bg-alpha rgba(48, 52, 70, 0.78);

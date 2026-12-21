@@ -222,9 +222,11 @@ screenshot-YYYYMMDD-HHMMSS.png
 
 Swappy saves through its own config; `screenshot.sh` deliberately does not pass
 `-o`, so quitting with Escape/q cancels without writing a file. Press Ctrl+S or
-use the Save button to write to `save_dir`. The Swappy config lives at
-`~/.config/swappy`, symlinked from a separate `swappy` dotfiles repo. Without
-it, create one so saves default to the same folder:
+use the Save button to write to `save_dir`. The Swappy config is kept locally at
+`swappy/config` in this repo. Swappy has no `--config` flag, so `screenshot.sh`
+sets `XDG_CONFIG_HOME=~/.config/mango` for the process (Swappy reads
+`$XDG_CONFIG_HOME/swappy/config`). `~/.config/swappy` also symlinks here, so
+launching Swappy directly uses the same config. It contains:
 
 ```ini
 [Default]
@@ -328,8 +330,8 @@ NVIDIA GPU if you do not want the empty/zero readout.
 ### Themes
 
 Available themes: `nord` (generator default; the active theme is recorded in
-`themes/current.env`), `tokyo-night`, `dracula`, Catppuccin `frappe` / `latte` /
-`macchiato` / `mocha`, `gruvbox`, and `onedark`. Each has a folder under
+`themes/current.env`), `tokyo-night`, `dracula`, Catppuccin `catppuccin-frappe` / `catppuccin-latte` /
+`catppuccin-macchiato` / `catppuccin-mocha`, `gruvbox`, and `onedark`. Each has a folder under
 `themes/` with one file per component:
 
 ```text

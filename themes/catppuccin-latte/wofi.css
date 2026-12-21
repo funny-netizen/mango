@@ -1,12 +1,12 @@
-/* Wofi colors for macchiato — derived from kitty/themes/themes-macchiato.conf.
+/* Wofi colors for catppuccin-latte — derived from kitty/themes/themes-catppuccin-latte.conf.
    Copied to wofi/style.css by scripts/apply-theme.sh; keep in sync with the kitty palette. */
 
 #window {
-  background-color: #24273a;
-  color: #cad3f5;
+  background-color: #eff1f5;
+  color: #4c4f69;
   font-family: "JetBrainsMono Nerd Font", monospace;
   font-size: 13px;
-  border: 2px solid #8aadf4;
+  border: 2px solid #1e66f5;
   border-radius: 6px;
 }
 
@@ -20,10 +20,10 @@
 #input {
   margin: 0px 0px 8px 0px;
   padding: 8px 10px;
-  border: 1px solid #6e738d;
+  border: 1px solid #9ca0b0;
   border-radius: 4px;
-  background-color: #363a4f;
-  color: #cad3f5;
+  background-color: #ccd0da;
+  color: #4c4f69;
 }
 
 #scroll,
@@ -40,16 +40,16 @@
   border: none;
   border-radius: 4px;
   background-color: transparent;
-  color: #cad3f5;
+  color: #4c4f69;
 }
 
 #entry:selected {
-  background-color: #c6a0f6;
-  color: #24273a;
+  background-color: #8839ef;
+  color: #eff1f5;
 }
 
 #entry:selected #text {
-  color: #24273a;
+  color: #eff1f5;
 }
 
 #img {
@@ -57,5 +57,5 @@
 }
 
 #text {
-  color: #cad3f5;
+  color: #4c4f69;
 }

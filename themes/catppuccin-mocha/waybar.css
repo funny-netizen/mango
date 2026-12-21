@@ -1,4 +1,4 @@
-/* Waybar colors for mocha — derived from kitty/themes/themes-mocha.conf.
+/* Waybar colors for catppuccin-mocha — derived from kitty/themes/themes-catppuccin-mocha.conf.
    Copied to waybar/colors.css by apply-theme.sh; keep in sync with the kitty palette. */
 @define-color bg #1e1e2e;
 @define-color bg-alpha rgba(30, 30, 46, 0.78);
