@@ -276,6 +276,12 @@ Common interactions:
 The PNG icons in the CPU/RAM/GPU/VRAM groups are clickable too and run the
 same commands as their text modules.
 
+Tooltips: the clock shows the monthly calendar (slightly enlarged for a 2K/27"
+monitor), CPU lists all 16 logical cores in two columns (0–7 left, 8–15 right),
+memory shows used/total, available, and swap, the GPU/VRAM modules show
+utilization plus VRAM used/total in MiB, and the mic/speaker modules share the
+same layout: a cyan label, the device description, and its volume percentage.
+
 The network module prints an icon plus a tooltip with the backend, interface,
 IPv4 address, and gateway. `scripts/network-status.sh` checks
 `systemctl is-active` in this order: NetworkManager, then dhcpcd, then a manual
@@ -337,10 +343,12 @@ not appear on that output.
 
 ### GPU modules
 
-The GPU and VRAM modules execute `scripts/gpu-usage.sh` and
-`scripts/vram-usage.sh`, which read `nvidia-smi` and print `0` when it is not
-available. Remove the two modules from `modules-right` on machines without an
-NVIDIA GPU if you do not want the empty/zero readout.
+Waybar has no native GPU/VRAM module, so `custom/gpu-usage` and
+`custom/vram-usage` run inline `nvidia-smi --query-gpu=... | awk` pipelines
+straight from `waybar/config` — no helper scripts. Each emits one JSON line
+with a percentage for the bar and used/total MiB in the tooltip; a missing
+`nvidia-smi` yields `0`. Remove both modules from `modules-right` on machines
+without an NVIDIA GPU if you do not want the empty/zero readout.
 
 ### Themes
 
@@ -426,8 +434,6 @@ mangowm/
 | `scripts/screenshot.sh` | `area` (slurp + grim + swappy) or `full` (grim). |
 | `scripts/network-status.sh` | Emits Waybar JSON for the active backend and link. |
 | `scripts/network-click.sh` | Opens NM editor or a dhcpcd info window. |
-| `scripts/gpu-usage.sh` | NVIDIA GPU utilization percentage for Waybar. |
-| `scripts/vram-usage.sh` | NVIDIA VRAM usage percentage for Waybar. |
 | `scripts/volume.sh` | Volume up/down/mute with Mako notifications. |
 
 ## Troubleshooting
