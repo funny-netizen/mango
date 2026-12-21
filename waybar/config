@@ -3,12 +3,10 @@
   "exclusive": true,
   "reload_style_on_change": true,
   "position": "top",
-  "height": 48,
-  "spacing": 8,
+  "height": 44,
 
   "modules-left": [
-    "mango/workspaces",
-    "image#layout",
+    "group/workspaces-layout",
     "idle_inhibitor",
     "mpris"
   ],
@@ -25,6 +23,14 @@
     "custom/network",
     "tray"
   ],
+
+  "group/workspaces-layout": {
+    "orientation": "horizontal",
+    "modules": [
+      "mango/workspaces",
+      "custom/layout"
+    ]
+  },
 
   "mango/workspaces": {
     "format": "{icon}",
@@ -44,10 +50,10 @@
     "overview-label": "OVERVIEW"
   },
 
-  "image#layout": {
-    "exec": "$HOME/.config/mango/scripts/layout-image.sh",
+  "custom/layout": {
+    "exec": "$HOME/.config/mango/scripts/layout-icon.sh",
+    "return-type": "json",
     "interval": 1,
-    "size": 20,
     "tooltip": true,
     "on-click": "mmsg dispatch switch_layout"
   },
@@ -211,8 +217,8 @@
   },
 
   "tray": {
-    "icon-size": 20,
-    "spacing": 8,
+    "icon-size": 18,
+    "spacing": 6,
     "cursor": true,
     "show-passive-items": true,
     "icons": {
